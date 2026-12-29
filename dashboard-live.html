@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ARUDE | Working Dashboard</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--orange:#f97316;--black:#111827;--paper:#f8fafc;--muted:#9ca3af;--line:#2b3038;--green:#22c55e}
+*{box-sizing:border-box}body{margin:0;background:#090b0e;color:#f8fafc;font:15px Barlow,Arial,sans-serif}.app{display:grid;grid-template-columns:220px minmax(0,1fr);min-height:100vh}
+aside{background:#050607;border-right:1px solid #24272c;padding:20px 14px;display:flex;flex-direction:column;gap:20px}.logo{display:flex;align-items:center;gap:10px;padding:4px 8px 20px;border-bottom:1px solid #24272c}.mark{background:var(--orange);color:#111;font:800 26px 'Barlow Condensed';padding:7px 12px;transform:skew(-7deg)}.logo b{font:800 23px 'Barlow Condensed';line-height:.9}.logo small{display:block;color:var(--orange);font:700 12px 'Barlow Condensed';letter-spacing:1px;margin-top:4px}
+nav a{display:flex;gap:12px;align-items:center;padding:12px 14px;margin:5px 0;color:#d1d5db;text-decoration:none;font-weight:700;border-radius:3px}nav a.active{background:var(--orange);color:#111}nav a:hover{background:#ffffff12}.navico{width:25px;font-size:20px;text-align:center}.sideart{margin-top:auto;border:1px solid #292d32;padding:8px;background:#111}.sideart img{width:100%;display:block}.sideart small{display:block;text-align:center;margin-top:8px;color:#cbd5e1;font-weight:700}
+main{min-width:0}.top{height:68px;border-bottom:1px solid #24272c;display:flex;align-items:center;justify-content:space-between;padding:0 24px;gap:12px}.top h1{margin:0;font:800 24px 'Barlow Condensed'}.top small{color:#9ca3af}.tag{border:1px solid #3a3f46;padding:7px 10px;color:#fbbf24;font-size:12px;font-weight:700}.content{padding:20px}.hero{height:145px;overflow:hidden;border:1px solid #292d32;margin-bottom:16px;background:#111}.hero img{width:100%;height:100%;object-fit:cover;object-position:center}
+.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:15px}.card,.panel{background:linear-gradient(145deg,#13161a,#0d0f12);border:1px solid #2a2d31;border-radius:7px;padding:15px}.card{display:flex;align-items:center;gap:12px}.ico{display:grid;place-items:center;width:45px;height:45px;background:#f9731622;color:var(--orange);border-radius:5px;font-size:23px}.card small{color:#cbd5e1;font-size:12px}.card strong{display:block;font:800 27px 'Barlow Condensed';margin-top:4px}.hint{font-size:11px;color:#9ca3af}.columns{display:grid;grid-template-columns:1fr 1fr;gap:15px}.panel h2{margin:0 0 12px;font:800 21px 'Barlow Condensed';text-transform:uppercase}.panel h2 span{color:var(--orange)}.empty{color:#9ca3af;padding:18px 0}.quick{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}.quick a{background:#191d22;border:1px solid #30353b;padding:15px 10px;text-decoration:none;color:#fff;text-align:center;font-weight:700}.quick a span{display:block;font-size:24px;margin-bottom:5px}.quick a:hover{border-color:var(--orange)}table{width:100%;border-collapse:collapse;min-width:380px}th,td{text-align:left;padding:9px 7px;border-bottom:1px solid #282c31;font-size:12px}th{background:#22262b;color:#cbd5e1;text-transform:uppercase;font-size:11px}.tablewrap{overflow:auto}.note{margin-top:15px;background:#24180e;border:1px solid #5b3418;padding:12px;color:#fdba74;font-size:12px}.foot{text-align:center;padding:18px;color:#6b7280;font-size:11px}
+@media(max-width:950px){.cards{grid-template-columns:repeat(2,1fr)}.columns{grid-template-columns:1fr}}
+@media(max-width:600px){.app{grid-template-columns:1fr}aside{padding:10px;flex-direction:row;align-items:center;overflow:auto}.logo{border:0;padding:0;min-width:150px}nav{display:flex;gap:3px}nav a{margin:0;padding:8px 9px;white-space:nowrap}nav a span:last-child{font-size:10px}.navico{font-size:16px}.sideart{display:none}.top{padding:0 12px}.top h1{font-size:20px}.content{padding:12px}.hero{height:95px}.cards{gap:8px}.card{padding:10px;gap:8px}.card strong{font-size:22px}.ico{width:36px;height:36px;font-size:19px}.quick{grid-template-columns:1fr 1fr 1fr}}
+</style>
+</head>
+<body><div class="app">
+<aside><div class="logo"><div class="mark">A</div><div><b>ARUDE</b><small>MOTORCYCLE SPARES</small></div></div>
+<nav>
+<a class="active" href="dashboard-live.html"><span class="navico">▦</span><span>Dashboard</span></a>
+<a href="manager.html"><span class="navico">📦</span><span>Inventory & Sales</span></a>
+<a href="shop.html"><span class="navico">🛒</span><span>Customer Shop</span></a>
+<a href="index.html"><span class="navico">⚙</span><span>Original App</span></a>
+</nav>
+<div class="sideart"><img src="https://arude-motorcycle-spares.netlify.app/.netlify/og-image/f8d296bb19b244cb67a90290bdf49fdf.jpg" alt="Original ARUDE Motorcycle Spares artwork"><small>ARUDE · Bondo, Siaya</small></div>
+</aside>
+<main><header class="top"><div><h1>ARUDE · Shop Dashboard</h1><small>Sales, inventory and shop overview</small></div><div class="tag">V2 DEVELOPMENT</div></header>
+<div class="content"><div class="hero"><img src="https://arude-motorcycle-spares.netlify.app/.netlify/og-image/f8d296bb19b244cb67a90290bdf49fdf.jpg" alt="ARUDE original brand image"></div>
+<section class="cards">
+<div class="card"><div class="ico">🛒</div><div><small>Recorded Sales</small><strong id="salesCount">0</strong><div class="hint">Browser prototype data</div></div></div>
+<div class="card"><div class="ico">💰</div><div><small>Total Sales</small><strong id="salesSum">KES 0</strong><div class="hint">Recorded transactions</div></div></div>
+<div class="card"><div class="ico">📦</div><div><small>Stock Items</small><strong id="itemsCount">0</strong><div class="hint">Different parts</div></div></div>
+<div class="card"><div class="ico">🧮</div><div><small>Units Available</small><strong id="unitsCount">0</strong><div class="hint">Current stock count</div></div></div>
+</section>
+<section class="columns"><div class="panel"><h2><span>▣</span> Latest Sales</h2><div class="tablewrap"><table><thead><tr><th>Receipt</th><th>Items</th><th>Amount</th><th>Payment</th></tr></thead><tbody id="salesRows"></tbody></table></div><div id="noSales" class="empty">No sales recorded yet. Use Inventory & Sales to add demo stock and record a sale.</div></div>
+<div class="panel"><h2><span>⚡</span> Quick Access</h2><div class="quick"><a href="manager.html"><span>📦</span>Stock & Sales</a><a href="shop.html"><span>🛍️</span>Customer Shop</a><a href="index.html"><span>🧰</span>Original App</a></div><div class="note"><b>Prototype storage:</b> Dashboard reads the manager's local browser data. It will only show data saved in the same browser and device. This is not a cloud-connected live store yet.</div></div></section>
+<div class="foot">ARUDE MOTORCYCLE SPARES · DEVELOPMENT PREVIEW · NO NETLIFY DEPLOYMENT</div></div></main></div>
+<script>
+const KEY='arude_v2_preview_data';let data;
+try{data=JSON.parse(localStorage.getItem(KEY)||'{"items":[],"sales":[]}')}catch(e){data={items:[],sales:[]}}
+const money=n=>'KES '+Number(n||0).toLocaleString('en-KE',{maximumFractionDigits:2});
+const safe=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+document.getElementById('salesCount').textContent=data.sales.length;
+document.getElementById('salesSum').textContent=money(data.sales.reduce((sum,s)=>sum+Number(s.total||0),0));
+document.getElementById('itemsCount').textContent=data.items.length;
+document.getElementById('unitsCount').textContent=data.items.reduce((sum,i)=>sum+Number(i.qty||0),0);
+document.getElementById('salesRows').innerHTML=data.sales.slice(0,8).map(s=>'<tr><td>'+safe(s.receipt||'—')+'</td><td>'+safe(s.items||'—')+'</td><td>'+money(s.total)+'</td><td>'+safe(s.payment||'—')+'</td></tr>').join('');
+document.getElementById('noSales').style.display=data.sales.length?'none':'block';
+</script></body></html>
