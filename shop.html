@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ARUDE Motorcycle Spares | Bondo</title>
+<meta name="description" content="Find motorcycle spare parts in Bondo. Browse common parts and contact ARUDE Motorcycle Spares on WhatsApp.">
+<style>
+:root{--orange:#f97316;--dark:#111827;--paper:#f8fafc;--muted:#64748b}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--dark);font-family:Arial,sans-serif}
+header{background:#111827;color:white;padding:22px 5%;display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.brand{font-weight:900;font-size:1.4rem;letter-spacing:1px}.brand span{color:var(--orange)}
+header a,.btn{background:var(--orange);color:#111827;padding:12px 16px;text-decoration:none;font-weight:800;border-radius:6px}
+.hero{padding:45px 5%;background:linear-gradient(120deg,#1f2937,#111827);color:white}
+.hero h1{font-size:clamp(2rem,5vw,3.4rem);margin:0 0 12px}.hero p{max-width:620px;color:#cbd5e1;line-height:1.6}
+main{max-width:1100px;margin:auto;padding:28px 5%}.tools{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:22px}
+input,select{padding:13px;border:1px solid #cbd5e1;border-radius:6px;font-size:1rem;background:white;flex:1;min-width:180px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+.card{background:white;border:1px solid #e2e8f0;border-radius:10px;padding:20px;box-shadow:0 3px 12px #0f172a08}
+.symbol{font-size:2rem;background:#fff7ed;width:60px;height:60px;display:grid;place-items:center;border-radius:10px}
+.card h3{margin:15px 0 7px}.card p{color:var(--muted);line-height:1.5;font-size:.95rem}
+.card button{border:0;cursor:pointer;width:100%;padding:12px;background:#111827;color:white;border-radius:6px;font-weight:700}
+.notice{background:#ffedd5;padding:16px;border-radius:8px;margin:25px 0;color:#7c2d12;line-height:1.5}
+footer{background:#111827;color:#cbd5e1;padding:25px 5%;text-align:center;line-height:1.7}
+@media(max-width:500px){header{align-items:flex-start}.hero{padding-top:32px}.tools{display:grid}}
+</style>
+</head>
+<body>
+<header><div class="brand">ARUDE <span>MOTORCYCLE SPARES</span></div><a href="https://wa.me/254718312081?text=Hello%20ARUDE%2C%20I%20am%20asking%20about%20motorcycle%20spare%20parts" target="_blank" rel="noopener">WhatsApp Shop</a></header>
+<section class="hero"><h1>Your bike. The right parts.</h1><p>Motorcycle spare parts and accessories in Bondo, Siaya. Browse common items below, then message us to confirm availability, price and compatibility with your motorcycle.</p><a href="#parts" class="btn">Browse parts ↓</a></section>
+<main id="parts"><h2>Browse parts & categories</h2><div class="tools"><input id="search" placeholder="Search parts, e.g. brake pads, Boxer…" aria-label="Search parts"><select id="category" aria-label="Filter category"><option value="all">All categories</option><option>Engine & service</option><option>Brakes & cables</option><option>Tyres & tubes</option><option>Drive & transmission</option><option>Electrical</option><option>Rider accessories</option></select></div>
+<div class="grid" id="products"></div>
+<div class="notice"><strong>Need a part not listed?</strong><br>Send us the part name, motorcycle model and (if possible) a photo. We'll help check availability. Prices and stock are confirmed directly with the shop.</div></main>
+<footer><strong>ARUDE MOTORCYCLE SPARES</strong><br>Bondo, Siaya County, Kenya<br>Call / WhatsApp: 0718 312 081<br><small>Customer page. Shop stock and prices are confirmed by the shop team.</small></footer>
+<script>
+const parts=[
+{name:"Spark plugs",cat:"Engine & service",desc:"Common motorcycle spark plugs. Ask us to confirm the correct type for your bike.",icon:"⚡"},
+{name:"Engine oil",cat:"Engine & service",desc:"Motorcycle engine oils in available grades and sizes.",icon:"🛢️"},
+{name:"Air filters",cat:"Engine & service",desc:"Replacement air filters for selected motorcycle models.",icon:"🌬️"},
+{name:"Brake pads & shoes",cat:"Brakes & cables",desc:"Front disc pads and rear drum brake shoes.",icon:"🛑"},
+{name:"Brake cables",cat:"Brakes & cables",desc:"Brake cables and related control parts.",icon:"🔧"},
+{name:"Motorcycle tyres",cat:"Tyres & tubes",desc:"Front and rear tyres. Ask about size and model availability.",icon:"🛞"},
+{name:"Inner tubes",cat:"Tyres & tubes",desc:"Replacement tubes in common motorcycle sizes.",icon:"⭕"},
+{name:"Chain & sprocket kits",cat:"Drive & transmission",desc:"Drive chains and sprocket sets for selected bikes.",icon:"⛓️"},
+{name:"Clutch plates",cat:"Drive & transmission",desc:"Clutch plate sets. Tell us your motorcycle model before ordering.",icon:"⚙️"},
+{name:"Headlight bulbs",cat:"Electrical",desc:"Motorcycle headlight bulbs and lighting parts.",icon:"💡"},
+{name:"Indicators",cat:"Electrical",desc:"Indicator lamps and electrical accessories.",icon:"🔆"},
+{name:"Riding gloves",cat:"Rider accessories",desc:"Rider gloves and selected everyday accessories.",icon:"🧤"}
+];
+const box=document.getElementById("products"),search=document.getElementById("search"),category=document.getElementById("category");
+function render(){const q=search.value.toLowerCase(),c=category.value;const filtered=parts.filter(p=>(c==="all"||p.cat===c)&&(p.name+" "+p.cat+" "+p.desc).toLowerCase().includes(q));box.innerHTML=filtered.map(p=>'<article class="card"><div class="symbol">'+p.icon+'</div><h3>'+p.name+'</h3><p>'+p.desc+'</p><button onclick="ask(''+p.name.replace(/'/g,"\\'")+'')">Ask about this part on WhatsApp</button></article>').join("")||"<p>No matching parts found. Try another search or message the shop.</p>"}
+function ask(name){const msg="Hello ARUDE Motorcycle Spares, I am asking about: "+name+". My motorcycle model is ____. Please confirm availability and price.";window.open("https://wa.me/254718312081?text="+encodeURIComponent(msg),"_blank","noopener")}
+search.addEventListener("input",render);category.addEventListener("change",render);render();
+</script>
+</body>
+</html>
