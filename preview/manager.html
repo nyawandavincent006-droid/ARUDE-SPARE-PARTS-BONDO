@@ -38,6 +38,14 @@ footer{text-align:center;color:var(--muted);padding:24px;font-size:.8rem;text-tr
 const KEY='arude_v2_preview_data';
 const managerDebug=document.getElementById('managerDebug');
 function showManagerError(message){managerDebug.style.display='block';managerDebug.textContent='ARUDE MANAGER SCRIPT ERROR: '+message;}
+// Attach tab navigation before loading saved data so corrupt browser storage cannot disable the tabs.
+const managerTabButtons=document.querySelectorAll('nav button[data-tab]');
+managerTabButtons.forEach(button=>button.addEventListener('click',()=>{
+ const tab=button.dataset.tab;
+ managerTabButtons.forEach(item=>item.classList.toggle('active',item===button));
+ ['dashboard','inventory','catalogue','sales','restock','stockhistory'].forEach(id=>{const panel=document.getElementById(id);if(panel)panel.classList.toggle('hidden',id!==tab)});
+ try{if(typeof renderAll==='function')renderAll();if(tab==='catalogue'&&typeof loadCatalogue==='function')loadCatalogue();if(tab==='restock'&&typeof renderRestock==='function')renderRestock()}catch(error){showManagerError('Tab opened, but panel loading failed: '+error.message)}
+}));
 window.addEventListener('error',event=>showManagerError((event.message||'Unknown error')+' ('+(event.filename||'manager page')+':'+(event.lineno||'?')+')'));
 window.addEventListener('unhandledrejection',event=>showManagerError('Async error: '+String(event.reason||'unknown rejection')));
 // Explicitly expose page elements for reliable handlers on desktop and mobile browsers.
@@ -47,7 +55,7 @@ let db=JSON.parse(localStorage.getItem(KEY)||'{"items":[],"sales":[]}'),cart=[];
 const money=n=>'KES '+Number(n||0).toLocaleString('en-KE',{minimumFractionDigits:0,maximumFractionDigits:2});
 const save=()=>localStorage.setItem(KEY,JSON.stringify(db));
 const safe=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{document.querySelectorAll('nav button').forEach(x=>x.classList.remove('active'));b.classList.add('active');['dashboard','inventory','catalogue','sales','restock','stockhistory'].forEach(id=>document.getElementById(id).classList.toggle('hidden',id!==b.dataset.tab));renderAll();if(b.dataset.tab==='catalogue')loadCatalogue();if(b.dataset.tab==='restock')renderRestock()});
+
 document.getElementById('stockForm').onsubmit=async e=>{e.preventDefault();let image='';const file=partImage.files[0];if(file){if(!file.type.startsWith('image/'))return alert('Please choose an image file');image=await compressImage(file)}db.items.push({id:Date.now(),name:partName.value.trim(),code:partCode.value.trim(),buy:+buyPrice.value,sell:+sellPrice.value,qty:+quantity.value,category:category.value.trim(),image});save();e.target.reset();renderAll();alert('Stock item added'+(image?' with photo':''))};
 function compressImage(file){return new Promise((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>{const img=new Image();img.onload=()=>{const canvas=document.createElement('canvas'),scale=Math.min(1,700/Math.max(img.width,img.height));canvas.width=Math.round(img.width*scale);canvas.height=Math.round(img.height*scale);canvas.getContext('2d').drawImage(img,0,0,canvas.width,canvas.height);resolve(canvas.toDataURL('image/jpeg',.72))};img.onerror=reject;img.src=reader.result};reader.onerror=reject;reader.readAsDataURL(file)})}
 function removeImage(id){const i=db.items.find(x=>x.id===id);if(!i||!i.image)return;if(!confirm('Delete this spare-part photo?'))return;i.image='';save();renderAll()}
