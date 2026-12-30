@@ -17,7 +17,7 @@ main{max-width:1100px;margin:auto;padding:28px 5%}.tools{display:flex;gap:12px;f
 input,select{padding:13px;border:1px solid #cbd5e1;border-radius:6px;font-size:1rem;background:white;flex:1;min-width:180px}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
 .card{background:white;border:1px solid #e2e8f0;border-radius:10px;padding:20px;box-shadow:0 3px 12px #0f172a08}
-.symbol{font-size:2rem;background:#fff7ed;width:60px;height:60px;display:grid;place-items:center;border-radius:10px}
+.part-photo{width:100%;height:170px;object-fit:contain;background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px}.photo-missing{height:170px;display:grid;place-items:center;background:#f8fafc;border:1px dashed #cbd5e1;border-radius:8px;color:#64748b;text-align:center;padding:16px;font-size:.9rem}.meta{font-size:.82rem;color:#64748b}.price{font-weight:900;color:#c2410c;font-size:1.05rem}.source-link{display:inline-block;margin-top:10px;color:#9a3412;font-weight:700;text-decoration:none}
 .card h3{margin:15px 0 7px}.card p{color:var(--muted);line-height:1.5;font-size:.95rem}
 .card button{border:0;cursor:pointer;width:100%;padding:12px;background:#111827;color:white;border-radius:6px;font-weight:700}
 .notice{background:#ffedd5;padding:16px;border-radius:8px;margin:25px 0;color:#7c2d12;line-height:1.5}
@@ -27,29 +27,25 @@ footer{background:#111827;color:#cbd5e1;padding:25px 5%;text-align:center;line-h
 </head>
 <body>
 <header><div class="brand">ARUDE <span>MOTORCYCLE SPARES</span></div><a href="https://wa.me/254718312081?text=Hello%20ARUDE%2C%20I%20am%20asking%20about%20motorcycle%20spare%20parts" target="_blank" rel="noopener">WhatsApp Shop</a></header>
-<section class="hero"><h1>Your bike. The right parts.</h1><p>Motorcycle spare parts and accessories in Bondo, Siaya. Browse common items below, then message us to confirm availability, price and compatibility with your motorcycle.</p><a href="#parts" class="btn">Browse parts ↓</a></section>
-<main id="parts"><h2>Browse parts & categories</h2><div class="tools"><input id="search" placeholder="Search parts, e.g. brake pads, Boxer…" aria-label="Search parts"><select id="category" aria-label="Filter category"><option value="all">All categories</option><option>Engine & service</option><option>Brakes & cables</option><option>Tyres & tubes</option><option>Drive & transmission</option><option>Electrical</option><option>Rider accessories</option></select></div>
+<section class="hero"><h1>Your bike. The right parts.</h1><p>A starter catalogue based on real Bajaj Boxer listings from a Kenyan motorcycle-parts retailer. These are reference catalogue prices, not ARUDE stock prices. Message ARUDE to confirm availability, current price and fitment.</p><a href="#parts" class="btn">Browse parts ↓</a></section>
+<main id="parts"><h2>Kenyan market catalogue · Bajaj Boxer</h2><div class="tools"><input id="search" placeholder="Search parts, e.g. brake pads, Boxer…" aria-label="Search parts"><select id="category" aria-label="Filter category"><option value="all">All categories</option><option>Engine & service</option><option>Brakes</option><option>Controls</option><option>Clutch & transmission</option><option>Electrical</option><option>Drive & transmission</option><option>Fuel system</option></select></div>
 <div class="grid" id="products"></div>
-<div class="notice"><strong>Need a part not listed?</strong><br>Send us the part name, motorcycle model and (if possible) a photo. We'll help check availability. Prices and stock are confirmed directly with the shop.</div></main>
+<div class="notice"><strong>Need a part not listed?</strong><br>Send us the part name, motorcycle model and (if possible) a photo. We'll help check availability. The catalogue prices shown are from the external Kenyan source and may change. ARUDE stock and selling prices must be confirmed directly with the shop.</div></main>
 <footer><strong>ARUDE MOTORCYCLE SPARES</strong><br>Bondo, Siaya County, Kenya<br>Call / WhatsApp: 0718 312 081<br><small>Customer page. Shop stock and prices are confirmed by the shop team.</small></footer>
 <script>
 const parts=[
-{name:"Spark plugs",cat:"Engine & service",desc:"Common motorcycle spark plugs. Ask us to confirm the correct type for your bike.",icon:"⚡"},
-{name:"Engine oil",cat:"Engine & service",desc:"Motorcycle engine oils in available grades and sizes.",icon:"🛢️"},
-{name:"Air filters",cat:"Engine & service",desc:"Replacement air filters for selected motorcycle models.",icon:"🌬️"},
-{name:"Brake pads & shoes",cat:"Brakes & cables",desc:"Front disc pads and rear drum brake shoes.",icon:"🛑"},
-{name:"Brake cables",cat:"Brakes & cables",desc:"Brake cables and related control parts.",icon:"🔧"},
-{name:"Motorcycle tyres",cat:"Tyres & tubes",desc:"Front and rear tyres. Ask about size and model availability.",icon:"🛞"},
-{name:"Inner tubes",cat:"Tyres & tubes",desc:"Replacement tubes in common motorcycle sizes.",icon:"⭕"},
-{name:"Chain & sprocket kits",cat:"Drive & transmission",desc:"Drive chains and sprocket sets for selected bikes.",icon:"⛓️"},
-{name:"Clutch plates",cat:"Drive & transmission",desc:"Clutch plate sets. Tell us your motorcycle model before ordering.",icon:"⚙️"},
-{name:"Headlight bulbs",cat:"Electrical",desc:"Motorcycle headlight bulbs and lighting parts.",icon:"💡"},
-{name:"Indicators",cat:"Electrical",desc:"Indicator lamps and electrical accessories.",icon:"🔆"},
-{name:"Riding gloves",cat:"Rider accessories",desc:"Rider gloves and selected everyday accessories.",icon:"🧤"}
+{ name:"Front brake shoe", cat:"Brakes", bike:"Bajaj Boxer", sku:"GMK06558", price:"KSh 387", photo:"https://www.gurumotorcycles.co.ke/assets/images/products/front-brake-shoe-bajaj-boxer.jpg", source:"https://www.gurumotorcycles.co.ke/product/front-brake-shoe-bajaj-boxer/" },
+{ name:"Accelerator cable genuine", cat:"Controls", bike:"Bajaj Boxer", sku:"GMK06513", price:"KSh 717", photo:"https://www.gurumotorcycles.co.ke/assets/images/products/accelerator-cable-genuine-bajaj-boxer.jpg", source:"https://www.gurumotorcycles.co.ke/product/accelerator-cable-genuine-bajaj-boxer/" },
+{ name:"Clutch plate genuine", cat:"Clutch & transmission", bike:"Bajaj Boxer", sku:"GMK06543", price:"KSh 1,137", photo:"", source:"https://www.gurumotorcycles.co.ke/shop/bajaj/bajaj-boxer/" },
+{ name:"Air filter", cat:"Engine & service", bike:"Bajaj Boxer", sku:"GMK06515", price:"KSh 537", photo:"", source:"https://www.gurumotorcycles.co.ke/shop/bajaj/bajaj-boxer/" },
+{ name:"Indicator front/right rear/right", cat:"Electrical", bike:"Bajaj Boxer", sku:"GMK06580", price:"KSh 357", photo:"", source:"https://www.gurumotorcycles.co.ke/shop/bajaj/bajaj-boxer/" },
+{ name:"Sprocket gear box", cat:"Drive & transmission", bike:"Bajaj Boxer / CT100", sku:"GMK02025", price:"KSh 285", photo:"", source:"https://www.gurumotorcycles.co.ke/shop/bajaj/bajaj-boxer/" },
+{ name:"Cylinder kit", cat:"Engine & service", bike:"Bajaj Boxer", sku:"GMK26726", price:"KSh 6,561", photo:"", source:"https://www.gurumotorcycles.co.ke/shop/bajaj/bajaj-boxer/" },
+{ name:"Petrol cock", cat:"Fuel system", bike:"Bajaj Boxer", sku:"GMK06597", price:"KSh 477", photo:"", source:"https://www.gurumotorcycles.co.ke/shop/bajaj/bajaj-boxer/" }
 ];
 const box=document.getElementById("products"),search=document.getElementById("search"),category=document.getElementById("category");
-function render(){const q=search.value.toLowerCase(),c=category.value;const filtered=parts.filter(p=>(c==="all"||p.cat===c)&&(p.name+" "+p.cat+" "+p.desc).toLowerCase().includes(q));box.innerHTML=filtered.map(p=>'<article class="card"><div class="symbol">'+p.icon+'</div><h3>'+p.name+'</h3><p>'+p.desc+'</p><button onclick="ask(''+p.name.replace(/'/g,"\\'")+'')">Ask about this part on WhatsApp</button></article>').join("")||"<p>No matching parts found. Try another search or message the shop.</p>"}
-function ask(name){const msg="Hello ARUDE Motorcycle Spares, I am asking about: "+name+". My motorcycle model is ____. Please confirm availability and price.";window.open("https://wa.me/254718312081?text="+encodeURIComponent(msg),"_blank","noopener")}
+function render(){const q=search.value.toLowerCase(),c=category.value;const filtered=parts.filter(p=>(c==="all"||p.cat===c)&&(p.name+" "+p.cat+" "+p.bike+" "+p.sku).toLowerCase().includes(q));box.innerHTML=filtered.map(p=>'<article class="card">'+(p.photo?'<img class="part-photo" src="'+p.photo+'" alt="'+p.name+' for '+p.bike+'" loading="lazy">':'<div class="photo-missing">No verified product photo available in the source catalogue yet</div>')+'<h3>'+p.name+'</h3><p class="meta">'+p.bike+' · SKU '+p.sku+'</p><p class="price">'+p.price+' <span class="meta">· source listing</span></p><p>Reference listing only. Confirm the exact model and fitment before ordering.</p><a class="source-link" href="'+p.source+'" target="_blank" rel="noopener">View Kenyan catalogue ↗</a><button onclick="ask(\''+p.name.replace(/'/g,"\\'")+'\')">Ask ARUDE about this part</button></article>').join("")||"<p>No matching parts found. Try another search.</p>"}
+function ask(name){const msg="Hello ARUDE Motorcycle Spares, I am asking about: "+name+". My motorcycle model is ____. Please confirm availability, fitment and ARUDE price.";window.open("https://wa.me/254718312081?text="+encodeURIComponent(msg),"_blank","noopener")}
 search.addEventListener("input",render);category.addEventListener("change",render);render();
 </script>
 </body>
