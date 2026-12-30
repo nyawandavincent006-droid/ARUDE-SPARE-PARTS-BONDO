@@ -22,7 +22,7 @@ footer{text-align:center;color:var(--muted);padding:24px;font-size:.8rem;text-tr
 </style>
 </head>
 <body>
-<header><div><div><div class="brand">ARUDE <span>MOTORCYCLE SPARES</span></div><small>Shop Manager · Version 2 preview</small></div><button class="btn primary" onclick="exportData()">Export backup CSV</button> <button class="btn" onclick="exportCatalogueBackup()">Catalogue backup JSON</button> <label class="btn">Import catalogue backup<input type="file" accept=".json,application/json" style="display:none" onchange="importCatalogueBackup(this)"></label></header>
+<header><div><div><div class="brand">ARUDE <span>MOTORCYCLE SPARES</span></div><small>Shop Manager · Version 2 preview</small></div><a class="btn dark" href="./shop.html" target="_blank" rel="noopener" style="text-decoration:none;display:inline-block">Open Customer Shop</a> <button class="btn primary" onclick="exportData()">Export backup CSV</button> <button class="btn" onclick="exportCatalogueBackup()">Catalogue backup JSON</button> <label class="btn">Import catalogue backup<input type="file" accept=".json,application/json" style="display:none" onchange="importCatalogueBackup(this)"></label></header>
 <main>
 <div class="notice"><b>Prototype notice:</b> Data is saved only in this browser on this device. This preview is not yet a shared cloud database or a production accounting system. Use sample data only.</div>
 <nav><button class="active" data-tab="dashboard">Dashboard</button><button data-tab="inventory">Inventory</button><button data-tab="catalogue">Customer Catalogue · 135 parts</button><button data-tab="sales">Sales history</button></nav>
