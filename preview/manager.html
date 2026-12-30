@@ -70,9 +70,7 @@ function uploadCatalogueImage(i,input){const file=input.files&&input.files[0];if
 function clearCatalogueImage(i){if(!catalogue[i])return;if(!confirm('Remove the photo from this catalogue listing?'))return;catalogue[i].photo='';catalogue[i].updatedAt=new Date().toISOString();saveCatalogue()}
 function bulkCataloguePrice(){if(!catalogue.length)return alert('Load the catalogue first');const mode=prompt('Bulk price update: enter increase percentage (e.g. 5), decrease percentage (e.g. -5), or fixed KES amount to add (e.g. 20). Use FIXED:20 for fixed amount.');if(mode===null||!mode.trim())return;const val=mode.trim().toUpperCase();let changed=0;if(val.startsWith('FIXED:')){const amount=Number(val.slice(6));if(!Number.isFinite(amount))return alert('Enter a valid fixed amount');if(!confirm('Add KES '+amount+' to all listings with numeric prices?'))return;catalogue.forEach(p=>{let n=Number(String(p.price||'').replace(/[^0-9.]/g,''));if(n>0){p.price='KSh '+Math.round(n+amount).toLocaleString('en-KE');p.updatedAt=new Date().toISOString();changed++}})}else{const pct=Number(val);if(!Number.isFinite(pct)||pct<=-100)return alert('Enter a valid percentage greater than -100');if(!confirm((pct>0?'Increase':'Adjust')+' all numeric catalogue prices by '+pct+'%?'))return;catalogue.forEach(p=>{let n=Number(String(p.price||'').replace(/[^0-9.]/g,''));if(n>0){p.price='KSh '+Math.round(n*(1+pct/100)).toLocaleString('en-KE');p.updatedAt=new Date().toISOString();changed++}})}saveCatalogue();alert('Updated '+changed+' catalogue prices. Export a backup before making future bulk changes.')}
 document.getElementById('catalogForm').onsubmit=e=>{e.preventDefault();catalogue.push({name:catName.value.trim(),bike:catBike.value.trim(),cat:catCategory.value.trim(),price:'KSh '+Number(catPrice.value).toLocaleString('en-KE'),photo:catPhoto.value.trim(),sku:'ARU-'+Date.now(),updatedAt:new Date().toISOString()});saveCatalogue();e.target.reset();alert('Catalogue listing added')};
-</script>
-</body>
-</html>
+
 function renderRestock(){
  if(!Array.isArray(db.restocks))db.restocks=[];
  restockItem.innerHTML=db.items.map(i=>'<option value="'+i.id+'">'+safe(i.name)+' ('+safe(i.code||'no code')+')</option>').join('')||'<option value="">Add inventory item first</option>';
@@ -85,3 +83,7 @@ document.getElementById('restockForm').onsubmit=e=>{
  if(!item)return alert('Choose an inventory item');if(!Number.isInteger(qty)||qty<1||!Number.isFinite(cost)||cost<0)return alert('Enter valid quantity and cost');
  item.qty+=qty;item.buy=cost;db.restocks.push({date:new Date().toLocaleString(),part:item.name,supplier:supplierName.value.trim(),qty,cost,total:qty*cost,ref:restockRef.value.trim()});save();e.target.reset();renderAll();alert('Restock recorded and inventory quantity updated');
 };
+
+</script>
+</body>
+</html>
