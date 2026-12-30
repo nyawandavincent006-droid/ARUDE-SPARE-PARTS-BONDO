@@ -35,6 +35,9 @@ footer{text-align:center;color:var(--muted);padding:24px;font-size:.8rem;text-tr
 <section id="stockhistory" class="hidden"><div class="panel"><h2>Stock Adjustment History</h2><p>Manual stock changes with reason and before/after quantity.</p><div class="tablewrap"><table><thead><tr><th>Date</th><th>Part</th><th>Change</th><th>Before</th><th>After</th><th>Reason</th></tr></thead><tbody id="adjustmentRows"></tbody></table></div></div></section></main><footer>ARUDE Motorcycle Spares · Bondo, Siaya · Free prototype</footer>
 <script>
 const KEY='arude_v2_preview_data';
+// Explicitly expose page elements for reliable handlers on desktop and mobile browsers.
+['itemCount','unitCount','saleCount','salesTotal','lowStockCount','lowStockNotice','saleSearch','productList','cartTotal','payment','stockForm','partImage','partName','partCode','buyPrice','sellPrice','quantity','category','stockSearch','stockRows','salesRows','catalogForm','catName','catBike','catCategory','catPrice','catPhoto','catalogStats','catalogSearch','catalogFilter','catalogCount','catalogRows','restockItem','restockCount','restockSpend','restockRows','restockForm','restockQty','restockCost','supplierName','restockRef','adjustmentRows'].forEach(id=>{window[id]=document.getElementById(id)});
+const cartPanel=document.getElementById('cart');
 let db=JSON.parse(localStorage.getItem(KEY)||'{"items":[],"sales":[]}'),cart=[];
 const money=n=>'KES '+Number(n||0).toLocaleString('en-KE',{minimumFractionDigits:0,maximumFractionDigits:2});
 const save=()=>localStorage.setItem(KEY,JSON.stringify(db));
