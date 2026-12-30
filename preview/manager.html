@@ -24,6 +24,7 @@ footer{text-align:center;color:var(--muted);padding:24px;font-size:.8rem;text-tr
 <body>
 <header><div><div><div class="brand">ARUDE <span>MOTORCYCLE SPARES</span></div><small>Shop Manager · Version 2 preview · Restock fix</small></div><a class="btn dark" href="./shop.html" target="_blank" rel="noopener" style="text-decoration:none;display:inline-block">Open Customer Shop</a> <button class="btn primary" onclick="exportData()">Export backup CSV</button> <button class="btn" onclick="exportCatalogueBackup()">Catalogue backup JSON</button> <label class="btn">Import catalogue backup<input type="file" accept=".json,application/json" style="display:none" onchange="importCatalogueBackup(this)"></label></header>
 <main>
+<div id="managerDebug" role="status" style="display:none;background:#fee2e2;color:#7f1d1d;border:2px solid #dc2626;padding:12px;margin:12px 0;font-weight:700;white-space:pre-wrap"></div>
 <div class="notice"><b>Prototype notice:</b> Data is saved only in this browser on this device. This preview is not yet a shared cloud database or a production accounting system. Use sample data only.</div>
 <nav><button class="active" data-tab="dashboard">Dashboard</button><button data-tab="inventory">Inventory</button><button data-tab="catalogue">Customer Catalogue · 135 parts</button><button data-tab="sales">Sales history</button><button data-tab="restock">Supplier & Restock</button><button data-tab="stockhistory">Stock Adjustments</button></nav>
 <section id="dashboard">
@@ -35,6 +36,10 @@ footer{text-align:center;color:var(--muted);padding:24px;font-size:.8rem;text-tr
 <section id="stockhistory" class="hidden"><div class="panel"><h2>Stock Adjustment History</h2><p>Manual stock changes with reason and before/after quantity.</p><div class="tablewrap"><table><thead><tr><th>Date</th><th>Part</th><th>Change</th><th>Before</th><th>After</th><th>Reason</th></tr></thead><tbody id="adjustmentRows"></tbody></table></div></div></section></main><footer>ARUDE Motorcycle Spares · Bondo, Siaya · Free prototype</footer>
 <script>
 const KEY='arude_v2_preview_data';
+const managerDebug=document.getElementById('managerDebug');
+function showManagerError(message){managerDebug.style.display='block';managerDebug.textContent='ARUDE MANAGER SCRIPT ERROR: '+message;}
+window.addEventListener('error',event=>showManagerError((event.message||'Unknown error')+' ('+(event.filename||'manager page')+':'+(event.lineno||'?')+')'));
+window.addEventListener('unhandledrejection',event=>showManagerError('Async error: '+String(event.reason||'unknown rejection')));
 // Explicitly expose page elements for reliable handlers on desktop and mobile browsers.
 ['itemCount','unitCount','saleCount','salesTotal','lowStockCount','lowStockNotice','saleSearch','productList','cartTotal','payment','stockForm','partImage','partName','partCode','buyPrice','sellPrice','quantity','category','stockSearch','stockRows','salesRows','catalogForm','catName','catBike','catCategory','catPrice','catPhoto','catalogStats','catalogSearch','catalogFilter','catalogCount','catalogRows','restockItem','restockCount','restockSpend','restockRows','restockForm','restockQty','restockCost','supplierName','restockRef','adjustmentRows'].forEach(id=>{window[id]=document.getElementById(id)});
 const cartPanel=document.getElementById('cart');
